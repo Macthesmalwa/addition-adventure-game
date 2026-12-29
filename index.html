@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(58%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(88%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#3d7b14">
+<meta name="description" content="Addition Adventure Game | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/addition-adventure-game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Addition Adventure Game">
+<meta property="og:title" content="Addition Adventure Game">
+<meta property="og:description" content="Addition Adventure Game | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/addition-adventure-game/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Faddition-adventure-game%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Addition Adventure Game">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Addition Adventure Game">
+<meta name="twitter:description" content="Addition Adventure Game | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Faddition-adventure-game%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Addition Adventure Game">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addition Adventure Game</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A1C4FD 100%);
+            --card-bg: #ffffff;
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --purple: #9B5DE5;
+            --blue: #00BBF9;
+            --green: #00F5D4;
+            --text-dark: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+            color: var(--text-dark);
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 650px;
+            padding: 25px;
+            text-align: center;
+            border: 6px solid #fff;
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--purple);
+            text-shadow: 2px 2px 0px var(--accent);
+            margin-bottom: 10px;
+            animation: bounceIn 0.8s ease;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: #f1f2f6;
+            padding: 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .lvl-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            color: white;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .lvl-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .lvl-1 { background: #FF9F1C; }
+        .lvl-2 { background: #E71D36; }
+        .lvl-3 { background: #2EC4B6; }
+        .lvl-btn.active {
+            outline: 4px solid var(--purple);
+            transform: scale(1.05);
+        }
+
+        .problem-card {
+            background: #FFFDF7;
+            border: 4px dashed var(--blue);
+            border-radius: 25px;
+            padding: 25px 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        /* Mental Math Style */
+        .mental-math-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .mental-input {
+            width: 150px;
+            font-size: 2.2rem;
+            text-align: center;
+            border: 4px solid var(--purple);
+            border-radius: 15px;
+            padding: 5px;
+            color: var(--purple);
+            font-weight: bold;
+            outline: none;
+        }
+
+        /* Column Math Style (Th H T O) */
+        .column-grid {
+            display: inline-grid;
+            grid-template-columns: 40px repeat(4, 65px);
+            gap: 8px;
+            align-items: center;
+            justify-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+
+        .col-header {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            padding: 5px 0;
+        }
+
+        .col-header.blue-theme {
+            background: var(--blue);
+        }
+
+        .digit-box {
+            width: 60px;
+            height: 60px;
+            background: #e9ecef;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ced4da;
+            color: #2d3436;
+        }
+
+        .plus-sign {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .divider-line {
+            grid-column: 1 / -1;
+            width: 100%;
+            height: 5px;
+            background: var(--text-dark);
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+
+        .digit-input {
+            width: 60px;
+            height: 60px;
+            font-size: 2rem;
+            text-align: center;
+            border: 4px solid var(--secondary);
+            border-radius: 12px;
+            font-weight: bold;
+            color: var(--purple);
+            outline: none;
+            transition: border-color 0.2s, transform 0.2s;
+            background: white;
+        }
+
+        .digit-input:focus {
+            border-color: var(--purple);
+            transform: scale(1.08);
+            box-shadow: 0 0 10px rgba(155, 93, 229, 0.4);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            padding: 14px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.2s;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+        }
+
+        .action-btn:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+
+        #check-btn { background: #00C851; }
+        #next-btn { background: var(--blue); display: none; }
+        #hint-btn { background: #FFBB33; font-size: 1.1rem; padding: 12px 20px; }
+
+        .feedback-msg {
+            margin-top: 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            min-height: 36px;
+        }
+
+        .sound-toggle {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: #f1f2f6;
+            border: 2px solid #dfe4ea;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Animations */
+        .shake {
+            animation: shake 0.5s;
+        }
+        .pop {
+            animation: pop 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 500px) {
+            .column-grid {
+                grid-template-columns: 30px repeat(4, 52px);
+                gap: 5px;
+            }
+            .digit-box, .digit-input {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+            }
+            .mental-math-display { font-size: 1.8rem; }
+            .mental-input { width: 120px; font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="game-container">
+        <button class="sound-toggle" id="sound-toggle" title="Toggle Sound & Voice">🔊</button>
+        
+        <header>
+            <h1>🌟 Math Addition Party! 🌟</h1>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">⭐ Score: <span id="score">0</span></div>
+            <div class="stat-item">🔥 Streak: <span id="streak">0</span></div>
+            <div class="stat-item">🎯 Q: <span id="q-count">1</span></div>
+        </div>
+
+        <div class="level-selector">
+            <button class="lvl-btn lvl-1 active" onclick="setLevel(1)">Level 1: Mental Math</button>
+            <button class="lvl-btn lvl-2" onclick="setLevel(2)">Level 2: Add 2/3 Digits</button>
+            <button class="lvl-btn lvl-3" onclick="setLevel(3)">Level 3: Add 4 Digits</button>
+        </div>
+
+        <div class="problem-card" id="problem-card">
+            <!-- Dynamic Content Loaded Here -->
+        </div>
+
+        <div class="controls">
+            <button class="action-btn" id="hint-btn" onclick="showHint()">💡 Hint</button>
+            <button class="action-btn" id="check-btn" onclick="checkAnswer()">✅ Check Answer</button>
+            <button class="action-btn" id="next-btn" onclick="loadNextQuestion()">Next Question ➡️</button>
+        </div>
+
+        <div class="feedback-msg" id="feedback"></div>
+    </div>
+
+    <script>
+        // --- Audio & Voice Engine ---
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        const compliments = [
+            "Awesome job! You are a math superstar!",
+            "Fantastic! You nailed it!",
+            "Brilliant work! Keep it up!",
+            "Woohoo! That is completely correct!",
+            "You are a genius! Amazing addition!",
+            "Super smart! High five!",
+            "Way to go! You're on fire!"
+        ];
+
+        const tryAgainPhrases = [
+            "Oops! Almost there. Let's try again!",
+            "Not quite right. You can do it!",
+            "Check your numbers and give it another shot!"
+        ];
+
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+            if (!soundEnabled && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        });
+
+        function playTone(freq, type, duration, delay = 0) {
+            if (!soundEnabled) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'triangle', 0.15, 0);    // C5
+            playTone(659.25, 'triangle', 0.15, 0.1);  // E5
+            playTone(783.99, 'triangle', 0.15, 0.2);  // G5
+            playTone(1046.50, 'sine', 0.4, 0.3);      // C6
+        }
+
+        function playWrongSound() {
+            playTone(250, 'sawtooth', 0.2, 0);
+            playTone(180, 'sawtooth', 0.3, 0.15);
+        }
+
+        function playClickSound() {
+            playTone(600, 'sine', 0.05, 0);
+        }
+
+        function speakText(text) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1.05;
+            utterance.pitch = 1.2;
+            const voices = window.speechSynthesis.getVoices();
+            const englishVoice = voices.find(v => v.lang.includes('en') && (v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Google')));
+            if (englishVoice) utterance.voice = englishVoice;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- Questions Data Based on Textbook Pages ---
+        const questionBank = {
+            1: [ // Mental Math (Let's Practise 3.1)
+                { n1: 2773, n2: 10, hint: "Increase the Tens place by 1!" },
+                { n1: 4217, n2: 10, hint: "Increase the Tens place by 1!" },
+                { n1: 5023, n2: 10, hint: "Increase the Tens place by 1!" },
+                { n1: 7523, n2: 100, hint: "Increase the Hundreds place by 1!" },
+                { n1: 3280, n2: 100, hint: "Increase the Hundreds place by 1!" },
+                { n1: 1427, n2: 100, hint: "Increase the Hundreds place by 1!" },
+                { n1: 8123, n2: 1000, hint: "Increase the Thousands place by 1!" },
+                { n1: 7218, n2: 1000, hint: "Increase the Thousands place by 1!" },
+                { n1: 5623, n2: 1000, hint: "Increase the Thousands place by 1!" },
+                { n1: 7000, n2: 1000, hint: "7 thousand + 1 thousand!" },
+                { n1: 20, n2: 30, hint: "2 + 3 = 5, then add a zero!" },
+                { n1: 70, n2: 80, hint: "7 + 8 = 15, then add a zero!" },
+                { n1: 300, n2: 400, hint: "3 + 4 = 7, then add two zeros!" },
+                { n1: 600, n2: 700, hint: "6 + 7 = 13, then add two zeros!" },
+                { n1: 100, n2: 400, hint: "1 + 4 = 5, then add two zeros!" },
+                { n1: 800, n2: 100, hint: "8 + 1 = 9, then add two zeros!" }
+            ],
+            2: [ // 4-digit + 2/3-digit without carrying (Let's Practise 3.2)
+                { n1: 4023, n2: 25 },
+                { n1: 6321, n2: 36 },
+                { n1: 4286, n2: 13 },
+                { n1: 8902, n2: 73 },
+                { n1: 9912, n2: 27 },
+                { n1: 8175, n2: 14 },
+                { n1: 9206, n2: 571 },
+                { n1: 8210, n2: 579 },
+                { n1: 7287, n2: 302 },
+                { n1: 6303, n2: 304 },
+                { n1: 8432, n2: 417 }
+            ],
+            3: [ // 4-digit + 4-digit without carrying (Let's Practise 3.3)
+                { n1: 4032, n2: 4917 },
+                { n1: 3232, n2: 1212 },
+                { n1: 4291, n2: 3708 },
+                { n1: 4444, n2: 2222 },
+                { n1: 1323, n2: 4572 },
+                { n1: 4985, n2: 2014 },
+                { n1: 3210, n2: 1027 },
+                { n1: 6321, n2: 2107 },
+                { n1: 2810, n2: 1027 }
+            ]
+        };
+
+        // --- Game State ---
+        let currentLevel = 1;
+        let currentQuestion = null;
+        let score = 0;
+        let streak = 0;
+        let questionCount = 0;
+        let usedIndices = { 1: [], 2: [], 3: [] };
+
+        function setLevel(lvl) {
+            playClickSound();
+            currentLevel = lvl;
+            document.querySelectorAll('.lvl-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx + 1 === lvl);
+            });
+            loadNextQuestion();
+        }
+
+        function getRandomQuestion() {
+            const list = questionBank[currentLevel];
+            if (usedIndices[currentLevel].length === list.length) {
+                usedIndices[currentLevel] = [];
+            }
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * list.length);
+            } while (usedIndices[currentLevel].includes(idx));
+            
+            usedIndices[currentLevel].push(idx);
+            return list[idx];
+        }
+
+        function padDigits(num) {
+            return String(num).padStart(4, ' ').split('');
+        }
+
+        function loadNextQuestion() {
+            playClickSound();
+            currentQuestion = getRandomQuestion();
+            questionCount++;
+            document.getElementById('q-count').textContent = questionCount;
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').style.color = 'inherit';
+            document.getElementById('check-btn').style.display = 'inline-block';
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('hint-btn').style.display = 'inline-block';
+
+            const card = document.getElementById('problem-card');
+            card.classList.remove('shake', 'pop');
+
+            if (currentLevel === 1) {
+                card.innerHTML = `
+                    <p style="margin-bottom: 15px; font-size: 1.2rem; color: #636e72;">Add the numbers mentally:</p>
+                    <div class="mental-math-display">
+                        <span>${currentQuestion.n1}</span>
+                        <span style="color: var(--primary);">+</span>
+                        <span>${currentQuestion.n2}</span>
+                        <span>=</span>
+                        <input type="number" id="mental-ans" class="mental-input" placeholder="?" autocomplete="off">
+                    </div>
+                `;
+                setTimeout(() => {
+                    const input = document.getElementById('mental-ans');
+                    if (input) {
+                        input.focus();
+                        input.addEventListener('keypress', (e) => {
+                            if (e.key === 'Enter') checkAnswer();
+                        });
+                    }
+                }, 100);
+            } else {
+                const d1 = padDigits(currentQuestion.n1);
+                const d2 = padDigits(currentQuestion.n2);
+                const headerClass = currentLevel === 3 ? 'col-header blue-theme' : 'col-header';
+
+                card.innerHTML = `
+                    <p style="margin-bottom: 12px; font-size: 1.1rem; color: #636e72;">Start adding from the <b>Ones (O)</b> column!</p>
+                    <div class="column-grid">
+                        <div></div>
+                        <div class="${headerClass}">Th</div>
+                        <div class="${headerClass}">H</div>
+                        <div class="${headerClass}">T</div>
+                        <div class="${headerClass}">O</div>
+
+                        <div></div>
+                        <div class="digit-box">${d1[0]}</div>
+                        <div class="digit-box">${d1[1]}</div>
+                        <div class="digit-box">${d1[2]}</div>
+                        <div class="digit-box">${d1[3]}</div>
+
+                        <div class="plus-sign">+</div>
+                        <div class="digit-box">${d2[0] === ' ' ? '' : d2[0]}</div>
+                        <div class="digit-box">${d2[1] === ' ' ? '' : d2[1]}</div>
+                        <div class="digit-box">${d2[2] === ' ' ? '' : d2[2]}</div>
+                        <div class="digit-box">${d2[3]}</div>
+
+                        <div class="divider-line"></div>
+
+                        <div></div>
+                        <input type="text" maxlength="1" class="digit-input" id="ans-0" inputmode="numeric">
+                        <input type="text" maxlength="1" class="digit-input" id="ans-1" inputmode="numeric">
+                        <input type="text" maxlength="1" class="digit-input" id="ans-2" inputmode="numeric">
+                        <input type="text" maxlength="1" class="digit-input" id="ans-3" inputmode="numeric">
+                    </div>
+                `;
+
+                // Auto-focus right-to-left (Ones -> Tens -> Hundreds -> Thousands)
+                const inputs = [
+                    document.getElementById('ans-3'),
+                    document.getElementById('ans-2'),
+                    document.getElementById('ans-1'),
+                    document.getElementById('ans-0')
+                ];
+
+                inputs.forEach((inp, idx) => {
+                    inp.addEventListener('input', (e) => {
+                        inp.value = inp.value.replace(/[^0-9]/g, '');
+                        if (inp.value && idx < inputs.length - 1) {
+                            inputs[idx + 1].focus();
+                        }
+                    });
+                    inp.addEventListener('keydown', (e) => {
+                        if (e.key === 'Backspace' && !inp.value && idx > 0) {
+                            inputs[idx - 1].focus();
+                        } else if (e.key === 'Enter') {
+                            checkAnswer();
+                        }
+                    });
+                });
+
+                setTimeout(() => inputs[0].focus(), 100);
+            }
+        }
+
+        function showHint() {
+            playClickSound();
+            const feedback = document.getElementById('feedback');
+            feedback.style.color = '#e67e22';
+            if (currentLevel === 1) {
+                feedback.textContent = "💡 Hint: " + currentQuestion.hint;
+            } else {
+                const onesSum = (currentQuestion.n1 % 10) + (currentQuestion.n2 % 10);
+                feedback.textContent = `💡 Hint: First add the Ones column: ${currentQuestion.n1 % 10} + ${currentQuestion.n2 % 10} = ${onesSum}`;
+            }
+        }
+
+        function checkAnswer() {
+            const correctSum = currentQuestion.n1 + currentQuestion.n2;
+            let userAnswer = null;
+
+            if (currentLevel === 1) {
+                const val = document.getElementById('mental-ans').value.trim();
+                if (val === '') return;
+                userAnswer = parseInt(val, 10);
+            } else {
+                const d0 = document.getElementById('ans-0').value || '0';
+                const d1 = document.getElementById('ans-1').value || '0';
+                const d2 = document.getElementById('ans-2').value || '0';
+                const d3 = document.getElementById('ans-3').value || '0';
+                if (!document.getElementById('ans-3').value && !document.getElementById('ans-2').value) return;
+                userAnswer = parseInt(d0 + d1 + d2 + d3, 10);
+            }
+
+            const card = document.getElementById('problem-card');
+            const feedback = document.getElementById('feedback');
+
+            if (userAnswer === correctSum) {
+                // Correct!
+                score += 10;
+                streak++;
+                document.getElementById('score').textContent = score;
+                document.getElementById('streak').textContent = streak;
+
+                const praise = compliments[Math.floor(Math.random() * compliments.length)];
+                feedback.style.color = '#00C851';
+                feedback.textContent = `🎉 ${praise}`;
+                
+                card.classList.remove('shake');
+                void card.offsetWidth; // trigger reflow
+                card.classList.add('pop');
+
+                playSuccessSound();
+                speakText(praise);
+                fireConfetti();
+
+                document.getElementById('check-btn').style.display = 'none';
+                document.getElementById('hint-btn').style.display = 'none';
+                document.getElementById('next-btn').style.display = 'inline-block';
+            } else {
+                // Wrong
+                streak = 0;
+                document.getElementById('streak').textContent = streak;
+                const retry = tryAgainPhrases[Math.floor(Math.random() * tryAgainPhrases.length)];
+                feedback.style.color = '#ff4444';
+                feedback.textContent = `❌ ${retry}`;
+
+                card.classList.remove('pop');
+                void card.offsetWidth;
+                card.classList.add('shake');
+
+                playWrongSound();
+                speakText(retry);
+            }
+        }
+
+        // --- Confetti Celebration Effect ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function fireConfetti() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#9B5DE5', '#00BBF9', '#00F5D4'];
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: (Math.random() - 0.7) * 18,
+                    size: Math.random() * 10 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    gravity: 0.4,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                p.opacity -= 0.012;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                if (p.opacity <= 0) {
+                    particles.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        // Start Game
+        window.onload = () => {
+            loadNextQuestion();
+        };
+    </script>
+</body>
+</html>
+
